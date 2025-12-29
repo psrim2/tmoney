@@ -1919,3 +1919,11 @@
 }
 /* ===== 다섯번째 분기: 500px ===== */
 /* media */
+
+
+
+
+
+/* 탭스크롤 관련 CSS 추가 251229 */
+.page-wrap:has(.fix) .line-box:first-child{margin-top: 50px;}
+.page-wrap .line-box:last-child{margin-bottom: 200px;}

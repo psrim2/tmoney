@@ -64,7 +64,7 @@
         </a>
 
         <div class="bookmark-box" aria-label="페이지 목차">
-          <a href="#target1" class="active">지원대상</a>
+          <a href="#target1">지원대상</a>
           <a href="#target2">지원내용</a>
           <a href="#target3">지원금액</a>
           <a href="#target4">지급시기</a>
@@ -215,83 +215,101 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   const bookmarkBox = document.querySelector('.bookmark-box');
-  const bookmarkLinks = bookmarkBox.querySelectorAll('a');
-  const sections = Array.from(bookmarkLinks).map(link => document.querySelector(link.getAttribute('href')));
+  const tabs = document.querySelectorAll('.bookmark-box a');
+  const sections = document.querySelectorAll('.line-box');
   
-  // 1. 상단 고정 (Fix) 핸들러
-  // 요소의 초기 위치를 계산 (페이지 새로고침 시 스크롤 위치 고려)
-  const initialTop = bookmarkBox.getBoundingClientRect().top + window.pageYOffset;
+  const stickyTop = bookmarkBox.offsetTop;
+  let isClickScrolling = false; // 클릭 상태 플래그
 
-  const handleFix = () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    // bookmark-box가 화면 상단에 닿으면 .fix 클래스 추가/제거
-    if (scrollTop >= initialTop) {
-      bookmarkBox.classList.add('fix');
-    } else {
-      bookmarkBox.classList.remove('fix');
-    }
-  };
-
-  // 2. 부드러운 스크롤 이동
-  bookmarkLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
+  // 1. 탭 클릭 시 이동
+  tabs.forEach(tab => {
+    tab.addEventListener('click', function (e) {
       e.preventDefault();
-      const targetId = link.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
       
-      if (targetSection) {
-        // 고정 메뉴의 높이가 있다면 그만큼 여백(offset)을 설정
-        const offset = bookmarkBox.offsetHeight || 60;
-        const targetPos = targetSection.offsetTop - offset;
+      // 즉시 플래그 활성화 및 클릭한 탭만 강조
+      isClickScrolling = true;
+      tabs.forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+
+      if (targetElement) {
+        const navHeight = bookmarkBox.offsetHeight;
+        const targetPos = targetId === '#target1' ? stickyTop : targetElement.offsetTop - navHeight;
 
         window.scrollTo({
           top: targetPos,
           behavior: 'smooth'
         });
-        
-        // URL 주소 업데이트 (선택 사항)
-        history.pushState(null, null, targetId);
+
+        // [핵심] 스크롤이 멈췄는지 정밀 체크하는 로직
+        let scrollTimeout;
+        const checkScrollEnd = () => {
+          clearTimeout(scrollTimeout);
+          scrollTimeout = setTimeout(() => {
+            // 스크롤이 멈췄다고 판단되는 시점 (0.1초 동안 움직임이 없을 때)
+            isClickScrolling = false;
+            window.removeEventListener('scroll', checkScrollEnd);
+          }, 100);
+        };
+
+        window.addEventListener('scroll', checkScrollEnd);
       }
     });
   });
 
-  // 3. 스크롤 스파이 및 가로 스크롤 자동 이동
-  const observerOptions = {
-    root: null,
-    // 화면 상단 15% 지점에 섹션이 들어오면 활성화 (역방향 대응)
-    rootMargin: '-15% 0px -80% 0px',
-    threshold: 0
-  };
+  // 2. 스크롤 이벤트
+  window.addEventListener('scroll', function () {
+    const scrollPos = window.scrollY;
+    const navHeight = bookmarkBox.offsetHeight;
+    const windowHeight = window.innerHeight;
+    const scrollHeight = document.documentElement.scrollHeight;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        
-        bookmarkLinks.forEach(link => {
-          const isActive = link.getAttribute('href') === `#${id}`;
-          link.classList.toggle('active', isActive);
+    // --- Fix 클래스 제어 ---
+    if (scrollPos >= stickyTop) {
+      bookmarkBox.classList.add('fix');
+      document.body.style.paddingTop = navHeight + 'px';
+    } else {
+      // 클릭 이동 중이 아닐 때만 fix 해제 및 active 제거
+      if (!isClickScrolling) {
+        bookmarkBox.classList.remove('fix');
+        document.body.style.paddingTop = '0';
+        tabs.forEach(tab => tab.classList.remove('active'));
+      }
+    }
 
-          // 활성화된 메뉴가 가로 범위를 벗어나면 자동으로 중앙 스크롤
-          if (isActive) {
-            link.scrollIntoView({
-              behavior: 'smooth',
-              block: 'nearest',
-              inline: 'center'
-            });
+    // --- 탭 활성화 로직 (Scroll Spy) ---
+    // [핵심] 클릭 이동 중일 때는 아래의 모든 active 변경 로직을 완전히 무시
+    if (isClickScrolling) return;
+
+    let currentId = "";
+    const isBottom = (scrollPos + windowHeight) >= scrollHeight - 10;
+
+    if (isBottom) {
+      currentId = sections[sections.length - 1].getAttribute('id');
+    } else {
+      const firstSectionTop = sections[0].offsetTop - navHeight - 10;
+      if (scrollPos >= firstSectionTop) {
+        for (let i = sections.length - 1; i >= 0; i--) {
+          const section = sections[i];
+          const sectionTop = section.offsetTop - navHeight - 60;
+          if (scrollPos >= sectionTop) {
+            currentId = section.getAttribute('id');
+            break;
           }
-        });
+        }
+      }
+    }
+
+    // 자동 스크롤 감지 시에만 active 업데이트
+    tabs.forEach(tab => {
+      tab.classList.remove('active');
+      if (currentId && tab.getAttribute('href') === `#${currentId}`) {
+        tab.classList.add('active');
       }
     });
-  }, observerOptions);
-
-  // 각 섹션 관찰 시작
-  sections.forEach(sec => { if (sec) observer.observe(sec); });
-
-  // 이벤트 리스너 등록
-  window.addEventListener('scroll', handleFix);
-  // 초기 실행 (새로고침 시 상태 반영)
-  handleFix(); 
+  });
 });
 </script>
 
