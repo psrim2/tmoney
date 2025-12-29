@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tmoney 교통복지플랫폼"/>
+  <meta name="keywords" content="Tmoney 교통복지플랫폼"/>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tmoney 교통복지플랫폼" />
+  <meta property="og:description" content="Tmoney 교통복지플랫폼" />
+
+  <title th:text="${pageTitle} ?: 'Tmoney 교통복지플랫폼'">Tmoney 교통복지플랫폼</title>
+
+  <!-- 정적 리소스: /static/css/** → /css/** -->
+  <link rel="stylesheet" th:href="@{/css/vendor/aos.css}" />
+  <link rel="stylesheet" th:href="@{/css/vendor/swiper-bundle.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/index.css}" />
+  <link rel="stylesheet" th:href="@{/css/page/main.css}" />
+
+   <link href="../../../static/css/vendor/aos.css" rel="stylesheet" />
+  <link href="../../../static/css/index.css" rel="stylesheet" />
+  <link href="../../../static/css/page/main.css" rel="stylesheet" />
+  <link href="../../../static/css/vendor/swiper-bundle.min.css" rel="stylesheet" />
+  
+</head>
+<body>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    if (window.AOS && !window.__aosInited) {
+      AOS.init(); /* 옵션 필요 시 { duration: 600, once: true } */
+      window.__aosInited = true;
+    }
+  });
+</script>
+
+<p id="skip-nav">
+  <a href="#contents">본문으로 바로가기</a>
+  <a href="#gnb1">주메뉴 바로가기</a>
+</p>
+
+<th:block th:replace="~{component/header :: siteHeader}"></th:block>
+
+<main id="contents" class="main-wrap">
+      <section class="section section1">
+        <div class="container">
+          <h2 class="sr-only">메인 비주얼</h2>
+
+          <div class="swiper swiper-initialized swiper-horizontal swiper-ios swiper-backface-hidden" role="region" aria-roledescription="carousel" aria-label="메인 비주얼 배너">
+            <div class="swiper-wrapper" style="transition-duration: 0ms; transform: translate3d(-353px, 0px, 0px); transition-delay: 0ms;">
+              <!-- ★ 슬라이드에 고유 id 부여 (불릿 aria-controls와 일치해야 함) -->
+              
+              
+            <div class="swiper-slide swiper-slide-next swiper-slide-prev" id="section1-slide-1" role="group" aria-label="1 / 2" aria-labelledby="slide1-text1" data-swiper-slide-index="0" style="width: 353px;">
+                <img src="../../../static/images/main/img-visual1_text.jpg" alt="" class="visual-pc">
+                <img src="../../../static/images/main/img-visual1_text_mo.jpg" alt="" class="visual-mobile">
+                <p id="slide1-text1" class="blind">전국 어디서나, 지자체 맞춤 교통비 지원을, '교통비지원 통합포털'에서</p>
+              </div><div class="swiper-slide swiper-slide-active" id="section1-slide-2" role="group" aria-label="2 / 2" aria-labelledby="slide1-text2" data-swiper-slide-index="1" style="width: 353px;">
+                <img src="../../../static/images/main/img-visual1_text.jpg" alt="" class="visual-pc">
+                <img src="../../../static/images/main/img-visual1_text_mo.jpg" alt="" class="visual-mobile">
+                <p id="slide1-text2" class="blind">전국 어디서나, 지자체 맞춤 교통비 지원을, '교통비지원 통합포털'에서</p>
+              </div></div>
+
+            <div class="section1-controls" role="group" aria-label="배너 컨트롤">
+              <div class="capsule">
+                <div class="dots swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal" role="tablist" aria-label="슬라이드 인디케이터"><button type="button" class="swiper-pagination-bullet dot" role="tab" aria-controls="section1-slide-1" aria-label="1번째 배너로 이동"></button><button type="button" class="swiper-pagination-bullet dot swiper-pagination-bullet-active" role="tab" aria-controls="section1-slide-2" aria-label="2번째 배너로 이동"></button></div>
+
+                <button type="button" class="toggle" aria-pressed="false" aria-label="자동재생 일시정지">
+                  <span class="icon icon-slider-pause" aria-hidden="true" style="display: inline-block;"></span>
+                  <span class="icon icon-slider-play" aria-hidden="true" style="display: none;"></span>
+                </button>
+
+                <span class="sr-only" id="section1-status" aria-live="polite">현재 슬라이드 2 / 2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- case1. 로그인 전(display: none/flex로 관리)-->
+          <!-- case2-1. 가입한 사업이 없을 때 -->
+          <!-- <div class="login-box check-in" aria-labelledby="login-title"
+            th:if="${orgInfList.?[joinYn == true].isEmpty()}">
+
+            <h3 id="login-title" class="sr-only">로그인 영역</h3>
+            <div class="top-box">
+              <div class="img-box">
+                <img src="../../../static/images/main/img-login-people.png" alt="로그인 환영 일러스트">
+              </div>
+              <div>
+                <h4>반가워요!! <span class="color-primary">티머니</span>님</h4>
+              </div>
+            </div>
+
+            <div class="join-list">
+              <div class="flex align-center dir-col">
+                <img src="../../../static/images/main/img-caution.png" alt="경고 이미지">
+                <p>가입한 지원 사업이 없습니다.</p>
+              </div>
+            </div>
+
+            <div class="btn-wrap">
+              <a id="modalBtn" class="btn btn-secondary size-sm">+ 지원사업 추가하기</a>
+              <button class="btn btn-darken-line btn-icon-right size-sm">
+                <i class="icon icon-leave" aria-hidden="true"></i>
+                로그아웃
+              </button>
+            </div>
+          </div>
+
+         case2-2. 가입한 사업이 있을 때 
+          <div class="login-box check-in" aria-labelledby="login-title"
+            th:if="${!orgInfList.?[joinYn == true].isEmpty()}">
+
+            <h3 id="login-title" class="sr-only">로그인 영역</h3>
+            <div class="top-box">
+              <div class="img-box">
+                <img src="../../../static/images/main/img-login-people.png" alt="로그인 환영 일러스트">
+              </div>
+              <div>
+                <h4>반가워요!! <span class="color-primary">티머니</span>님</h4>
+                <h4>내가 가입한 지원사업
+                  <span class="color-secondary" th:text="${orgInfList.?[joinYn == true].size()}"></span>
+                </h4>
+              </div>
+            </div>
+
+            <div class="join-list">
+              <div class="list-itembox">
+                <a th:each="item : ${orgInfList}" th:if="${item.joinYn == true}" th:text="${item.tpwSvcNm}"></a>
+              </div>
+            </div>
+
+            <div class="btn-wrap">
+              <a id="modalBtn" class="btn btn-secondary size-sm">+ 지원사업 추가하기</a>
+              <button class="btn btn-darken-line btn-icon-right size-sm">
+                <i class="icon icon-leave" aria-hidden="true"></i>
+                로그아웃
+              </button>
+            </div>
+          </div> 
+        -->
+          <div class="login-box check-out" aria-labelledby="login-title">
+            <h3 id="login-title" class="sr-only">로그인 영역</h3>
+            <div class="top">
+              <div class="img-box">
+                <img src="../../../static/images/main/img-login-people.png" alt="로그인 환영 일러스트">
+              </div>
+              <p>반갑습니다!</p>
+            </div>
+            <div class="bot">
+              <a href="/login.do" class=" btn btn-primary btn-icon-right">
+                <i class="icon icon-arrow-right" aria-hidden="true"></i>
+                로그인
+              </a>
+              <div class="link-wrap" aria-label="회원 계정 관련 링크">
+                <a href="/etc/mbrsjoin/start.do">회원가입</a>
+                <span class="bar" aria-hidden="true"></span>
+                <a href="/etc/idsrch/idSrch.do">아이디/비밀번호찾기</a>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- case2-1. 가입한 사업이 없을 때 -->
+          
+
+          
+
+        </div>
+      </section>
+
+      <section class="section section2">
+        <div class="container">
+          <div class="flex justify-center">
+            <div class="transform-txt" aria-hidden="true">
+              <span style="color: rgb(0, 0, 0);">교</span><span style="color: rgb(0, 0, 0);">통</span><span style="color: rgb(0, 0, 0);">비</span><span style="color: rgb(0, 0, 0);">&nbsp;</span>
+              <span style="color: rgb(0, 0, 0);">지</span><span style="color: rgb(0, 0, 0);">원</span><span style="color: rgb(0, 0, 0);">,</span><span style="color: rgb(0, 0, 0);">&nbsp;</span>
+              <span style="color: rgb(0, 0, 0);">더</span><span style="color: rgb(0, 0, 0);">&nbsp;</span><span style="color: rgb(0, 0, 0);">쉽</span><span style="color: rgb(0, 0, 0);">고</span><span style="color: rgb(0, 0, 0);">&nbsp;</span>
+              <span style="color: rgb(0, 0, 0);">빠</span><span style="color: rgb(0, 0, 0);">르</span><span style="color: rgb(0, 0, 0);">게</span><br>
+              <span style="color: rgb(0, 0, 0);">'</span><span style="color: rgb(0, 0, 0);">교</span><span style="color: rgb(0, 0, 0);">통</span><span style="color: rgb(0, 0, 0);">비</span><span style="color: rgb(0, 0, 0);">지</span><span style="color: rgb(0, 0, 0);">원</span><span style="color: rgb(0, 0, 0);">&nbsp;</span>
+              <span style="color: rgb(0, 0, 0);">통</span><span style="color: rgb(0, 0, 0);">합</span><span style="color: rgb(0, 0, 0);">포</span><span style="color: rgb(0, 0, 0);">털</span><span style="color: rgb(0, 0, 0);">'</span><span style="color: rgb(0, 0, 0);">과</span><span style="color: rgb(0, 0, 0);"></span>
+              <span style="color: rgb(0, 0, 0);">함</span><span style="color: rgb(0, 0, 0);">께</span><span style="color: rgb(0, 0, 0);"></span>
+              <span style="color: rgb(0, 0, 0);">스</span><span style="color: rgb(0, 0, 0);">마</span><span style="color: rgb(0, 0, 0);">트</span><span style="color: rgb(0, 0, 0);">한</span><span style="color: rgb(0, 0, 0);"></span>
+              <span style="color: rgb(0, 0, 0);">이</span><span style="color: rgb(0, 0, 0);">동</span>
+            </div>
+            <!-- 스크린리더 전용 전체 텍스트 -->
+            <p class="blind">
+              교통비지원, 더 쉽고 빠르게 '교통비지원 통합포털'과 함께 스마트한 이동
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section section3">
+        <div class="container">
+          <div class="box">
+            <video src="/video/type-a-1-video.mp4" loop="" autoplay="" class="img3" muted="" playsinline="" webkit-playsinline="" preload="metadata" aria-label="배경 영상"></video>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section4">
+        <div class="container">
+          <div class="flex">
+            <div class="text-box aos-init aos-animate" data-aos="fade-right" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <h2>누가 교통비<br>
+                지원금을 신청<br>
+                할 수 있나요?<br>
+              </h2>
+              <h3>어린이부터 어르신까지 연령대에 따라<br>
+                다양한 대상자가 지원금을 신청할 수 있어요!
+              </h3>
+              <p class="">* 지원금 신청과 입금 절차는 각 지자체별 정책에 따라 다를 수 있습니다.</p>
+              <a href="/utlzgd/spfnAplPayGd.do" class="btn-link">자세히 보기 <i class="icon right"></i></a>
+            </div>
+            <div class="img-box">
+              <div class="box aos-init aos-animate" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+                <div class="card-top">
+                  <p>어린이</p>
+                  <span class="round">만 6세 이상</span>
+                </div>
+                <img src="../../../static/images/main/img-section4-1.png" alt="어린이 이미지">
+              </div>
+              <div class="box aos-init aos-animate" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1500">
+                <div class="card-top">
+                  <p>청소년</p>
+                  <span class="round">만 13세~18세</span>
+                </div>
+                <img src="../../../static/images/main/img-section4-2.png" alt="어린이 이미지">
+              </div>
+              <div class="box aos-init aos-animate" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+                <div class="card-top">
+                  <p>어르신</p>
+                  <span class="round gray">만 65세 이상</span>
+                </div>
+                <img src="../../../static/images/main/img-section4-3.png" alt="어린이 이미지">
+
+              </div>
+              <div class="box aos-init aos-animate" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1500">
+                <div class="etc">해당<br>지자체 주민</div>
+                <img src="../../../static/images/main/img-section4-4.png" alt="어린이 이미지">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section5">
+        <div class="container">
+          <div class="flex">
+            <div class="img-box aos-init aos-animate" data-aos="fade-right" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <img src="../../../static/images/main/img-section5-1.jpg" alt="">
+            </div>
+            <div class="text-box aos-init aos-animate" data-aos="fade-left" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <h2>어떻게 교통비<br>
+                지원금을 받을 수<br>
+                있나요?<br>
+              </h2>
+              <h3>회원가입 후 교통카드를 등록하고, 대중교통을 이용해 주세요!</h3>
+              <p class="">* 지원금 신청과 입금 절차는 각 지자체별 정책에 따라 다를 수 있습니다.</p>
+              <div class="step-box">
+                <div>
+                  <p>회원가입</p>
+                  <span>(온/오프라인)</span>
+                </div>
+                <i class="icon"></i>
+                <div>
+                  <p>대중교통 이용</p>
+                </div>
+                <i class="icon"></i>
+                <div>
+                  <p>지원금 신청</p>
+                  <span>(분기별)</span>
+                </div>
+                <i class="icon"></i>
+                <div>
+                  <p>지원금 입금</p>
+                  <span>(분기별)</span>
+                </div>
+              </div>
+              <a href="/utlzgd/mbrsJoinGd.do" class="btn-link">자세히 보기 <i class="icon right"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section6">
+        <div class="container">
+          <div class="inner">
+            <div class="filter-box">
+              <p>지자체별 지원사업</p>
+              <div class="filter">
+                <button type="button" class="active" data-filter="all">전체</button>
+                <button type="button" data-filter="서울" class="">서울</button>
+                <button type="button" data-filter="인천" class="">인천</button>
+                <!-- 추가 지역 버튼을 원하시면 여기에 추가 -->
+              </div>
+            </div>
+            <div class="swiper swiper-initialized swiper-horizontal swiper-ios swiper-backface-hidden">
+              <div class="swiper-controls">
+                <div class="swiper-pagination section6-pagination swiper-pagination-fraction swiper-pagination-horizontal" aria-live="polite" role="status">
+                <span class="swiper-pagination-current" aria-label="현재 슬라이드">2</span>
+                <span class="slash" aria-hidden="true">/</span>
+                <span class="swiper-pagination-total" aria-label="전체 슬라이드 수">4</span>
+              </div>
+                <div class="swiper-button-prev section6-prev" tabindex="0" role="button" aria-label="이전 슬라이드" aria-controls="swip" aria-disabled="false"></div>
+                <div class="swiper-button-next section6-next" tabindex="0" role="button" aria-label="다음 슬라이드" aria-controls="swip" aria-disabled="false"></div>
+              </div>
+
+              <div id="swip" class=" swiper-wrapper" aria-live="polite" style="transform: translate3d(-274.166667px, 0px, 0px); transition-duration: 0ms; transition-delay: 0ms;">
+                <a href="/svcgd/lcgvSvcGd.do" class="swiper-slide swiper-slide-prev" data-region="서울" role="group" aria-label="슬라이드 1 / 4" style="width: 258.166667px; margin-right: 16px;">
+                  <div class="img-box">
+                    <img src="../../../static/images/main/img-section6-jn.jpg" alt="">
+                  </div>
+                  <h3>종로구 <br>버스교통비 지원사업</h3>
+
+                </a>
+                <a href="https://greenbus.gangnam.go.kr" target="_blank" class="swiper-slide swiper-slide-active" data-region="서울" role="group" aria-label="슬라이드 2 / 4" style="width: 258.166667px; margin-right: 16px;">
+                  <div class="img-box">
+                    <img src="../../../static/images/main/img-section6-gn.jpg" alt="">
+
+                  </div>
+                  <h3>강남구 <br> 교통비 지원사업</h3>
+
+                </a>
+                <a href="https://junggu.seoul.kr/senior/sjo/main/main.do" target="_blank" class="swiper-slide swiper-slide-next" data-region="서울" role="group" aria-label="슬라이드 3 / 4" style="width: 258.166667px; margin-right: 16px;">
+                  <div class="img-box">
+                    <img src="../../../static/images/main/img-section6-gn.jpg" alt="">
+                  </div>
+                  <h3>중구 <br> 어르신 교통비 <br>지원사업</h3>
+
+                </a>
+                <a href="https://incheonyj.tmoney.co.kr/main/main.do" target="_blank" class="swiper-slide" data-region="인천" role="group" aria-label="슬라이드 4 / 4" style="width: 258.166667px; margin-right: 16px;">
+                  <div class="img-box">
+                    <img src="../../../static/images/main/img-section6-ys.jpg" alt="">
+                  </div>
+                  <h3>영종도<br> 교통비 지원사업</h3>
+
+                </a>
+
+              </div>
+            <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span></div>
+          </div>
+        </div>
+      </section>
+      <section class="section section7">
+        <div class="container">
+          <div class="title-box">
+            <h2>공지사항</h2>
+            <a href="/news/ntcmttr/ntcMttr.do" class="btn-link">
+              자세히 보기 <i class="icon right"></i>
+            </a>
+          </div>
+
+          <div class="list-box">
+            <!-- mainNtc 리스트에서 최근 5개 표시 -->
+
+
+            <a href="/news/ntcmttr/4185875234/ntcMttrDtl.do?tpwSvcId=&amp;ntcMttrTtNm=&amp;ntcMttrCtt=" class="list-item aos-init" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <!-- 통합플랫폼, 지자체 뱃지  -->
+              
+              <span class="badge  secondary ">지자체</span>
+              <span class="title">지원금 신청안내</span>
+              <span class="date">2025.11.01</span>
+            </a><a href="/news/ntcmttr/0a877fb27a/ntcMttrDtl.do?tpwSvcId=&amp;ntcMttrTtNm=&amp;ntcMttrCtt=" class="list-item aos-init" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <!-- 통합플랫폼, 지자체 뱃지  -->
+              <span class="badge primary">통합포털</span>
+              
+              <span class="title">[지자체] 공지사항 등록 브라우</span>
+              <span class="date">2025.12.16</span>
+            </a><a href="/news/ntcmttr/30c412b964/ntcMttrDtl.do?tpwSvcId=&amp;ntcMttrTtNm=&amp;ntcMttrCtt=" class="list-item aos-init" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <!-- 통합플랫폼, 지자체 뱃지  -->
+              <span class="badge primary">통합포털</span>
+              
+              <span class="title">[지자체] 공지사항 등록 브라우</span>
+              <span class="date">2025.12.16</span>
+            </a><a href="/news/ntcmttr/418587544e/ntcMttrDtl.do?tpwSvcId=&amp;ntcMttrTtNm=&amp;ntcMttrCtt=" class="list-item aos-init" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <!-- 통합플랫폼, 지자체 뱃지  -->
+              <span class="badge primary">통합포털</span>
+              
+              <span class="title">[지자체] 공지사항 등록</span>
+              <span class="date">2025.12.16</span>
+            </a><a href="/news/ntcmttr/9953247ab7/ntcMttrDtl.do?tpwSvcId=&amp;ntcMttrTtNm=&amp;ntcMttrCtt=" class="list-item aos-init" data-aos="fade-up" data-aos-offset="100" data-aos-easing="ease-out-cubic" data-aos-duration="1000">
+              <!-- 통합플랫폼, 지자체 뱃지  -->
+              <span class="badge primary">통합포털</span>
+              
+              <span class="title">[지자체] 공지사항 등록</span>
+              <span class="date">2025.12.16</span>
+            </a>
+
+            <!-- 공지 없음 처리 -->
+            
+          </div>
+        </div>
+      </section>
+      <div id="orgInfListTemplate" style="display:none;">
+        <ul>
+          <li>
+            <span>서울특별시 종로구  </span> -
+            <span>서울 종로구 교통비지원사업</span>
+            <span>(미가입)</span>
+          </li>
+        </ul>
+      </div>
+
+    </main>
+
+<th:block th:replace="~{component/footer :: siteFooter}"></th:block>
+<th:block th:replace="~{component/topBtn :: siteTop}"></th:block>
+
+<script th:src="@{/js/vendor/aos.js}"></script>
+<script th:src="@{/js/vendor/gsap.min.js}"></script>
+<script th:src="@{/js/vendor/ScrollTrigger.min.js}"></script>
+<script th:src="@{/js/vendor/swiper-bundle.min.js}"></script>
+
+<script type="module" th:src="@{/js/common.js}"></script>
+<script th:src="@{/js/main.js}"></script>
+
+
+ <script src="../../../static/js/new/common.js"></script>
+<script src="../../../static/js/new/commonUi.js"></script>
+<script src="../../../static/js/new/main.js"></script>
+<script src="../../../static/js/new/gsap.min.js"></script>
+<script src="../../../static/js/new/dropdown.js"></script>
+<script src="../../../static/js/tabs.js"></script>
+<script src="../../../static/js/new/aos.js"></script>
+<script src="../../../static/js/new/swiper-bundle.min.js"></script>
+<script src="../../../static/js/vendor/gsap.min.js"></script>
+<script src="../../../static/js/vendor/ScrollTrigger.min.js"></script>
+
+
+
+<!-- <script src="../../../static/js/vendor/aos.js"></script>
+<script src="../../../static/js/vendor/gsap.min.js"></script>
+<script src="../../../static/js/vendor/ScrollTrigger.min.js"></script> -->
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function () {
+    const buttons = document.querySelectorAll('.filter button');
+    const slides = document.querySelectorAll('#swip .swiper-slide');
+    const swiperContainer = document.querySelector('.section6 .swiper');
+    
+    const mySwiper = swiperContainer ? swiperContainer.swiper : null;
+
+    // 초기 정렬 보정
+    if (mySwiper) {
+        setTimeout(() => {
+            mySwiper.update();
+            mySwiper.slideTo(0, 0);
+            updateControlUI(); // 초기 UI 상태 업데이트
+        }, 300);
+    }
+
+    // 컨트롤 UI(화살표, 페이징) 상태를 결정하는 함수
+    function updateControlUI() {
+        if (!mySwiper) return;
+
+        const nextBtn = document.querySelector('.section6-next');
+        const prevBtn = document.querySelector('.section6-prev');
+        const paging = document.querySelector('.section6-pagination');
+        const controls = [nextBtn, prevBtn, paging];
+
+        // mySwiper.isLocked는 넘길 슬라이드가 없을 때 true가 됩니다.
+        // 즉, PC에서 서울(3개)이 한 화면에 다 보이면 true입니다.
+        if (mySwiper.isLocked) {
+            controls.forEach(el => {
+                if (el) {
+                    el.style.opacity = '0.3';         // 비활성화 느낌
+                    el.style.pointerEvents = 'none'; // 클릭 차단
+                }
+            });
+        } else {
+            controls.forEach(el => {
+                if (el) {
+                    el.style.opacity = '1';           // 활성화
+                    el.style.pointerEvents = 'auto'; // 클릭 가능
+                }
+            });
+        }
+    }
+
+    buttons.forEach(button => {
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            const filter = this.dataset.filter;
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            slides.forEach(slide => {
+                if (filter === 'all' || slide.dataset.region === filter) {
+                    slide.style.display = 'flex';
+                } else {
+                    slide.style.display = 'none';
+                }
+            });
+
+            if (mySwiper) {
+                mySwiper.slideTo(0, 0);
+                mySwiper.update(); 
+                
+                // 필터링 후 상태에 따라 UI 업데이트
+                updateControlUI();
+
+                if (mySwiper.pagination && mySwiper.pagination.update) {
+                    mySwiper.pagination.update();
+                }
+            }
+        });
+    });
+
+    // 화면 크기가 바뀔 때(PC -> 모바일) 실시간으로 UI 활성/비활성 전환
+    window.addEventListener('resize', () => {
+        if (mySwiper) {
+            mySwiper.update();
+            updateControlUI();
+        }
+    });
+});
+
+</script>
+
+
+
+
+</body>
+</html>
