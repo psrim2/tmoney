@@ -157,7 +157,7 @@ input:-webkit-autofill:active {
   -webkit-text-fill-color: var(--color-white) !important;
   caret-color: var(--color-white);
   /* ✅ autofill 배경 덮어쓰기 (핵심) */
-  box-shadow: 0 0 0 1000px var(--color-darken) inset !important;
+  box-shadow: 0 0 0 1000px var(--gray3) inset !important;
   /* Chrome autofill 깜빡임 방지 */
   -webkit-transition: background-color 9999s ease-out 0s;
   transition: background-color 9999s ease-out 0s;
